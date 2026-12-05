@@ -54,6 +54,7 @@ argument_specs:
         elements: str
         description:
           - STUN servers as C(host:port). The first entry is also used for the TURN settings in prosody.
+          - Set an empty list to disable STUN and TURN, so no traffic is routed through third-party servers.
       jitsi_meet_config_analytics_disabled:
         type: str
       jitsi_meet_title:

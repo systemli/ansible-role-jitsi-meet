@@ -25,6 +25,15 @@ jitsi_meet_jvb_conf_extra: |
   videobridge.health.require-valid-address = false
 ```
 
+`jitsi_meet_config_stun_servers` defaults to the public STUN/TURN server of
+jitsi.org. The first entry is also used for the TURN settings in prosody. Set
+an empty list to disable STUN and TURN, so no traffic is routed through
+third-party servers:
+
+```yaml
+jitsi_meet_config_stun_servers: []
+```
+
 ## Dependencies
 
 - [systemli.apt_repositories](https://galaxy.ansible.com/systemli/apt_repositories)
