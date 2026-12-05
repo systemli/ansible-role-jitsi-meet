@@ -57,13 +57,20 @@ jitsi_meet_nginx_vhost_extra: |
 
 ### Cleanup on existing hosts
 
-Files written by earlier versions stay on existing hosts: `title.html`,
-`images/watermark.png`, `images/jitsilogo.png`, `images/favicon.ico`,
-`css/override.css` and the `override.css` link in `index.html` below
-`/usr/share/jitsi-meet`. Reinstall the package once to restore them:
+Files written by earlier versions stay on existing hosts below
+`/usr/share/jitsi-meet`. Reinstall the package once to restore the package
+files `title.html`, `index.html` (without the `override.css` link),
+`images/watermark.png`, `images/jitsilogo.png` and `images/favicon.ico`:
 
 ```shell
 apt-get install --reinstall jitsi-meet-web
+```
+
+`css/override.css` is not part of the package, so the reinstall keeps it.
+Remove it manually:
+
+```shell
+rm /usr/share/jitsi-meet/css/override.css
 ```
 
 If `jitsi_meet_debsums_ignore_custom_assets` was enabled, remove the
