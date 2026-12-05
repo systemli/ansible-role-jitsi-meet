@@ -34,6 +34,10 @@ third-party servers:
 jitsi_meet_config_stun_servers: []
 ```
 
+The TLS configuration of nginx follows the [Mozilla Server Side TLS guidelines](https://ssl-config.mozilla.org/).
+`jitsi_meet_nginx_ssl_preset` selects `intermediate` (TLS 1.2 and 1.3, default)
+or `modern` (TLS 1.3 only).
+
 ## Dependencies
 
 - [systemli.apt_repositories](https://galaxy.ansible.com/systemli/apt_repositories)
