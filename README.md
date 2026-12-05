@@ -64,6 +64,18 @@ jitsi_meet_jvb_conf_extra: |
   videobridge.health.require-valid-address = false
 ```
 
+### Branding
+
+The role does not change files of the `jitsi-meet-web` package. To customize
+the look, serve your own files with `jitsi_meet_nginx_vhost_extra` and point
+Jitsi Meet to them with `jitsi_meet_config_extra`, e.g. a
+[dynamic branding](https://github.com/jitsi/jitsi-meet/blob/master/config.js)
+JSON file (`dynamicBrandingUrl`) for colors and logos and a replacement for
+`title.html` or `plugin.head.html` for the page title, favicon and CSS.
+
+See [UPGRADE.md](UPGRADE.md) for a complete example and the migration from
+4.x, which still changed the package files.
+
 ## Dependencies
 
 - [systemli.apt_repositories](https://galaxy.ansible.com/systemli/apt_repositories)

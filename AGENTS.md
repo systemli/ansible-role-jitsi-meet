@@ -5,7 +5,7 @@ Ansible role that installs and configures Jitsi Meet with nginx and Prosody (XMP
 ## Layout
 
 - `defaults/main.yml`: all role variables with defaults
-- `tasks/`: `main.yml` includes `jitsi-meet.yml`, `nginx.yml`, `prosody.yml` and `ui_customization.yml`
+- `tasks/`: `main.yml` includes `jitsi-meet.yml`, `nginx.yml` and `prosody.yml`
 - `templates/`, `files/`: configuration templates and static files
 - `handlers/`, `meta/`: handlers and role metadata
 - `molecule/default/`: integration test (`converge.yml`, `molecule.yml`)

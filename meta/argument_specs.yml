@@ -64,8 +64,6 @@ argument_specs:
           - Use it for options the template does not cover. Empty by default.
       jitsi_meet_title:
         type: str
-      jitsi_meet_description:
-        type: str
       jitsi_meet_interface_app_name:
         type: str
       jitsi_meet_interface_brand_watermark_link:
@@ -96,12 +94,6 @@ argument_specs:
         type: str
       jitsi_meet_interface_native_app_name:
         type: str
-      jitsi_meet_title_image:
-        type: str
-      jitsi_meet_title_favicon:
-        type: str
-      jitsi_meet_debsums_ignore_custom_assets:
-        type: bool
       jitsi_meet_logrotate_retained_days:
         type: int
       jitsi_meet_loglevel:
@@ -190,15 +182,3 @@ argument_specs:
         elements: dict
         description:
           - Entries for C(deploymentInfo) deployment URLs in meet-config.js. Optional.
-      jitsi_meet_watermark_file:
-        type: path
-        description:
-          - Local file used as watermark logo. Optional.
-      jitsi_meet_logo_file:
-        type: path
-        description:
-          - Local file used as logo. Optional.
-      jitsi_meet_favicon_file:
-        type: path
-        description:
-          - Local file used as favicon. Optional.

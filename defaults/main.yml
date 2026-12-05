@@ -46,7 +46,6 @@ jitsi_meet_config_extra: ""
 # Jitsi Meet global variables
 
 jitsi_meet_title: Jitsi Meet
-jitsi_meet_description: Join a WebRTC video conference powered by the Jitsi Videobridge
 
 # Raw HOCON appended to jvb.conf, e.g.
 # "videobridge.health.require-valid-address = false"
@@ -69,13 +68,6 @@ jitsi_meet_interface_mobile_download_link_android: https://play.google.com/store
 jitsi_meet_interface_mobile_download_link_f_droid: https://f-droid.org/en/packages/org.jitsi.meet/
 jitsi_meet_interface_mobile_download_link_ios: https://itunes.apple.com/us/app/jitsi-meet/id1165103905
 jitsi_meet_interface_native_app_name: Jitsi Meet
-
-# Jitsi Meet variables for title.html
-
-jitsi_meet_title_image: images/jitsilogo.png?v=1
-jitsi_meet_title_favicon: images/favicon.ico?v=1
-
-jitsi_meet_debsums_ignore_custom_assets: false
 
 ## Logging
 jitsi_meet_logrotate_retained_days: 7
