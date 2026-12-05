@@ -16,15 +16,6 @@ internally used accounts are created. Alternatively, set `jitsi_meet_videobridge
 
 See [`defaults/main.yml`](defaults/main.yml) for further available variables.
 
-`jitsi_meet_jvb_conf_extra` is appended as raw [HOCON](https://github.com/jitsi/jitsi-videobridge/blob/master/CONFIG.md)
-to `jvb.conf`. Use it for videobridge options the template does not cover, e.g.
-to run Jitsi Meet in a private (RFC 1918) network:
-
-```yaml
-jitsi_meet_jvb_conf_extra: |
-  videobridge.health.require-valid-address = false
-```
-
 `jitsi_meet_config_stun_servers` defaults to the public STUN/TURN server of
 jitsi.org. The first entry is also used for the TURN settings in prosody. Set
 an empty list to disable STUN and TURN, so no traffic is routed through
@@ -37,6 +28,25 @@ jitsi_meet_config_stun_servers: []
 The TLS configuration of nginx follows the [Mozilla Server Side TLS guidelines](https://ssl-config.mozilla.org/).
 `jitsi_meet_nginx_ssl_preset` selects `intermediate` (TLS 1.2 and 1.3, default)
 or `modern` (TLS 1.3 only).
+
+### Additional configuration
+
+`jitsi_meet_config_extra` is appended as raw JavaScript to `config.js` after
+the `config` object. Use it for options the template does not cover:
+
+```yaml
+jitsi_meet_config_extra: |
+  config.dynamicBrandingUrl = '/branding/branding.json';
+```
+
+`jitsi_meet_jvb_conf_extra` is appended as raw [HOCON](https://github.com/jitsi/jitsi-videobridge/blob/master/CONFIG.md)
+to `jvb.conf`. Use it for videobridge options the template does not cover, e.g.
+to run Jitsi Meet in a private (RFC 1918) network:
+
+```yaml
+jitsi_meet_jvb_conf_extra: |
+  videobridge.health.require-valid-address = false
+```
 
 ## Dependencies
 

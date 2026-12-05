@@ -57,6 +57,11 @@ argument_specs:
           - Set an empty list to disable STUN and TURN, so no traffic is routed through third-party servers.
       jitsi_meet_config_analytics_disabled:
         type: str
+      jitsi_meet_config_extra:
+        type: str
+        description:
+          - Raw JavaScript appended to meet-config.js after the C(config) object, e.g. C(config.dynamicBrandingUrl = '/branding/branding.json';).
+          - Use it for options the template does not cover. Empty by default.
       jitsi_meet_title:
         type: str
       jitsi_meet_description:

@@ -39,6 +39,9 @@ jitsi_meet_config_start_audio_only: "false"
 jitsi_meet_config_stun_servers:
   - meet-jit-si-turnrelay.jitsi.net:443
 jitsi_meet_config_analytics_disabled: "true"
+# Raw JavaScript appended to config.js after the config object, e.g.
+# "config.dynamicBrandingUrl = '/branding/branding.json';"
+jitsi_meet_config_extra: ""
 
 # Jitsi Meet global variables
 
