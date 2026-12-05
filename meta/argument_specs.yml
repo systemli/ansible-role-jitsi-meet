@@ -141,6 +141,12 @@ argument_specs:
         type: str
         description:
           - Defaults to the ciphers of the selected preset.
+      jitsi_meet_nginx_vhost_extra:
+        type: str
+        description:
+          - Raw nginx configuration added to the Jitsi Meet server block, before the built-in regex locations.
+          - Use it for additional locations, e.g. to serve branding files or to override SSI includes like C(title.html) or C(plugin.head.html).
+          - Empty by default.
       jitsi_meet_nginx_listen_https_enabled:
         type: bool
         description:

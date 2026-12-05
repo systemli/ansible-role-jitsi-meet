@@ -39,6 +39,22 @@ jitsi_meet_config_extra: |
   config.dynamicBrandingUrl = '/branding/branding.json';
 ```
 
+`jitsi_meet_nginx_vhost_extra` is added as raw nginx configuration to the
+Jitsi Meet server block, before the built-in regex locations. Exact match
+locations can replace the files `index.html` includes via SSI, e.g.
+`title.html` and `plugin.head.html`, without touching the package files:
+
+```yaml
+jitsi_meet_nginx_vhost_extra: |
+  location ^~ /branding/ {
+      alias /etc/jitsi/meet/branding/;
+  }
+
+  location = /plugin.head.html {
+      alias /etc/jitsi/meet/branding/plugin.head.html;
+  }
+```
+
 `jitsi_meet_jvb_conf_extra` is appended as raw [HOCON](https://github.com/jitsi/jitsi-videobridge/blob/master/CONFIG.md)
 to `jvb.conf`. Use it for videobridge options the template does not cover, e.g.
 to run Jitsi Meet in a private (RFC 1918) network:
