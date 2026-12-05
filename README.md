@@ -16,6 +16,15 @@ internally used accounts are created. Alternatively, set `jitsi_meet_videobridge
 
 See [`defaults/main.yml`](defaults/main.yml) for further available variables.
 
+`jitsi_meet_jvb_conf_extra` is appended as raw [HOCON](https://github.com/jitsi/jitsi-videobridge/blob/master/CONFIG.md)
+to `jvb.conf`. Use it for videobridge options the template does not cover, e.g.
+to run Jitsi Meet in a private (RFC 1918) network:
+
+```yaml
+jitsi_meet_jvb_conf_extra: |
+  videobridge.health.require-valid-address = false
+```
+
 ## Dependencies
 
 - [systemli.apt_repositories](https://galaxy.ansible.com/systemli/apt_repositories)
