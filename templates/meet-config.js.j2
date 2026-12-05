@@ -1554,6 +1554,11 @@ var config = {
     //     collabServerBaseUrl: 'https://excalidraw-backend.example.com',
     // },
 };
+{% if jitsi_meet_config_extra %}
+
+// Additional configuration (jitsi_meet_config_extra)
+{{ jitsi_meet_config_extra | trim }}
+{% endif %}
 
 // Set the default values for JaaS customers
 if (enableJaaS) {

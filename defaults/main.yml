@@ -39,11 +39,13 @@ jitsi_meet_config_start_audio_only: "false"
 jitsi_meet_config_stun_servers:
   - meet-jit-si-turnrelay.jitsi.net:443
 jitsi_meet_config_analytics_disabled: "true"
+# Raw JavaScript appended to config.js after the config object, e.g.
+# "config.dynamicBrandingUrl = '/branding/branding.json';"
+jitsi_meet_config_extra: ""
 
 # Jitsi Meet global variables
 
 jitsi_meet_title: Jitsi Meet
-jitsi_meet_description: Join a WebRTC video conference powered by the Jitsi Videobridge
 
 # Raw HOCON appended to jvb.conf, e.g.
 # "videobridge.health.require-valid-address = false"
@@ -66,13 +68,6 @@ jitsi_meet_interface_mobile_download_link_android: https://play.google.com/store
 jitsi_meet_interface_mobile_download_link_f_droid: https://f-droid.org/en/packages/org.jitsi.meet/
 jitsi_meet_interface_mobile_download_link_ios: https://itunes.apple.com/us/app/jitsi-meet/id1165103905
 jitsi_meet_interface_native_app_name: Jitsi Meet
-
-# Jitsi Meet variables for title.html
-
-jitsi_meet_title_image: images/jitsilogo.png?v=1
-jitsi_meet_title_favicon: images/favicon.ico?v=1
-
-jitsi_meet_debsums_ignore_custom_assets: false
 
 ## Logging
 jitsi_meet_logrotate_retained_days: 7
@@ -140,6 +135,10 @@ jitsi_meet_nginx_ssl_presets:
 jitsi_meet_nginx_ssl_protocols: "{{ jitsi_meet_nginx_ssl_presets[jitsi_meet_nginx_ssl_preset]['protocols'] }}"
 jitsi_meet_nginx_ssl_prefer_server_ciphers: "{{ jitsi_meet_nginx_ssl_presets[jitsi_meet_nginx_ssl_preset]['prefer_server_ciphers'] }}"
 jitsi_meet_nginx_ssl_ciphers: "{{ jitsi_meet_nginx_ssl_presets[jitsi_meet_nginx_ssl_preset]['ciphers'] }}"
+
+# Raw nginx configuration added to the Jitsi Meet server block, before the
+# built-in regex locations, e.g. locations for custom branding files
+jitsi_meet_nginx_vhost_extra: ""
 
 # If you are behind a proxy that does SSL termination set this to false
 jitsi_meet_nginx_listen_https_enabled: true

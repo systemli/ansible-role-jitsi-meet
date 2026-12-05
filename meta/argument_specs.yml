@@ -57,9 +57,12 @@ argument_specs:
           - Set an empty list to disable STUN and TURN, so no traffic is routed through third-party servers.
       jitsi_meet_config_analytics_disabled:
         type: str
-      jitsi_meet_title:
+      jitsi_meet_config_extra:
         type: str
-      jitsi_meet_description:
+        description:
+          - Raw JavaScript appended to meet-config.js after the C(config) object, e.g. C(config.dynamicBrandingUrl = '/branding/branding.json';).
+          - Use it for options the template does not cover. Empty by default.
+      jitsi_meet_title:
         type: str
       jitsi_meet_interface_app_name:
         type: str
@@ -91,12 +94,6 @@ argument_specs:
         type: str
       jitsi_meet_interface_native_app_name:
         type: str
-      jitsi_meet_title_image:
-        type: str
-      jitsi_meet_title_favicon:
-        type: str
-      jitsi_meet_debsums_ignore_custom_assets:
-        type: bool
       jitsi_meet_logrotate_retained_days:
         type: int
       jitsi_meet_loglevel:
@@ -136,6 +133,12 @@ argument_specs:
         type: str
         description:
           - Defaults to the ciphers of the selected preset.
+      jitsi_meet_nginx_vhost_extra:
+        type: str
+        description:
+          - Raw nginx configuration added to the Jitsi Meet server block, before the built-in regex locations.
+          - Use it for additional locations, e.g. to serve branding files or to override SSI includes like C(title.html) or C(plugin.head.html).
+          - Empty by default.
       jitsi_meet_nginx_listen_https_enabled:
         type: bool
         description:
@@ -179,15 +182,3 @@ argument_specs:
         elements: dict
         description:
           - Entries for C(deploymentInfo) deployment URLs in meet-config.js. Optional.
-      jitsi_meet_watermark_file:
-        type: path
-        description:
-          - Local file used as watermark logo. Optional.
-      jitsi_meet_logo_file:
-        type: path
-        description:
-          - Local file used as logo. Optional.
-      jitsi_meet_favicon_file:
-        type: path
-        description:
-          - Local file used as favicon. Optional.

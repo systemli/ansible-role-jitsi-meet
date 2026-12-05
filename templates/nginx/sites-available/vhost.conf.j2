@@ -86,6 +86,11 @@ server {
     location = /external_api.js {
         alias /usr/share/jitsi-meet/libs/external_api.min.js;
     }
+{% if jitsi_meet_nginx_vhost_extra %}
+
+    # Additional configuration (jitsi_meet_nginx_vhost_extra)
+    {{ jitsi_meet_nginx_vhost_extra | trim | indent(4) }}
+{% endif %}
 
     # ensure all static content can always be found first
     location ~ ^/(libs|css|static|images|fonts|lang|sounds|connection_optimization|.well-known)/(.*)$
