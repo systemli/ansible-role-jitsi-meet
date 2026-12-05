@@ -5,13 +5,14 @@
 
 This role installs and configure [Jitsi Meet](https://jitsi.org/jitsi-meet/) with nginx Webserver and prosody as XMPP Server.
 
-It is maintained with Debian Buster in mind, but should also work with its
-derivatives like Ubuntu 20.04.
+It supports Debian 12 (bookworm) and Debian 13 (trixie), which are also the
+distributions tested in CI.
 
 ## Role Variables
 
-You need to set the `jitsi_meet_base_secret` variable from which passwords for
-the various internally used accounts are created.
+Set the `jitsi_meet_base_secret` variable from which passwords for the various
+internally used accounts are created. Alternatively, set `jitsi_meet_videobridge_secret`,
+`jitsi_meet_turn_secret` and `jitsi_meet_videobridge_muc_nickname` directly.
 
 See [`defaults/main.yml`](defaults/main.yml) for further available variables.
 
@@ -52,32 +53,32 @@ deployed instance is going to break the configuration.
 
 We do integration tests with GitHub Actions and Molecule.
 
-Locally, you can easily test the role with
+Locally, you can test the role with the Docker driver of Molecule:
 
 ```shell
-pip install molecule-vagrant ansible-lint yamllint
+pip install molecule "molecule-plugins[docker]" ansible-lint yamllint
 molecule test
 ```
 
-This requires [Vagrant](https://www.vagrantup.com/downloads.html) to be installed.
+This requires a running Docker (or compatible) container runtime.
 
 ## Debugging
 
 For local debugging you can run the following commands:
 
 ```shell
-molecule create
 molecule converge
+molecule login
 ```
 
-This will spin up an instance which is reachable via `https://localhost:8443/`.
+This spins up a Debian 13 container, applies the role and opens a shell in it.
 
 ## Remove Jitsi
 
 ```shell
 sudo apt purge jigasi jitsi-meet jitsi-meet-web-config jitsi-meet-prosody jitsi-meet-turnserver jitsi-meet-web jicofo jitsi-videobridge2 nginx* jitsi* prosody lua5.2
 sudo apt autoremove --purge
-sudo rm -r /etc/jitsi/ /usr/share/jitsi-meet/ /usr/share/jitsi-videobridge/ /etc/prosody/ /var/lib/prosody/ /etc/apt/sources.list.d/download_jitsi_org.sources /etc/apt/sources.list.d/packages.prosody.im.sources /etc/apt/preferences.d/download_jitsi_org.pref /etc/apt/preferences.d/packages.prosody.im.pref
+sudo rm -r /etc/jitsi/ /usr/share/jitsi-meet/ /usr/share/jitsi-videobridge/ /etc/prosody/ /var/lib/prosody/ /etc/apt/sources.list.d/download.jitsi.org.sources /etc/apt/sources.list.d/packages.prosody.im.sources /etc/apt/preferences.d/download.jitsi.org.pref /etc/apt/preferences.d/packages.prosody.im.pref
 ```
 
 ## License
