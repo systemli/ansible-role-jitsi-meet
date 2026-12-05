@@ -45,15 +45,9 @@ jitsi_meet_config_analytics_disabled: "true"
 jitsi_meet_title: Jitsi Meet
 jitsi_meet_description: Join a WebRTC video conference powered by the Jitsi Videobridge
 
-# Jitsi Video Bridge configuration settings
-
-# Add additional configuration blocks to jvb.conf
-jitsi_meet_jvb_conf: ""
-# jitsi_meet_jvb_conf: |
-#   health {
-#       require-valid-address = false                                                                                                        }
-#   }
-
+# Raw HOCON appended to jvb.conf, e.g.
+# "videobridge.health.require-valid-address = false"
+jitsi_meet_jvb_conf_extra: ""
 
 # Jitsi Meet variables for interface_config.js
 

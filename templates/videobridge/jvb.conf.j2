@@ -24,7 +24,6 @@ videobridge {
         domain = "{{ jitsi_meet_server_name }}:443"
         tls = true
     }
-    {{ jitsi_meet_jvb_conf | indent(4) }}
 }
 
 ice4j {
@@ -48,3 +47,7 @@ ice4j {
         }
     }
 }
+{% if jitsi_meet_jvb_conf_extra %}
+
+{{ jitsi_meet_jvb_conf_extra }}
+{% endif %}

@@ -144,6 +144,11 @@ argument_specs:
         type: bool
         description:
           - Set both C(jitsi_meet_nat_local_ip) and C(jitsi_meet_nat_public_ip) if you enable NAT.
+      jitsi_meet_jvb_conf_extra:
+        type: str
+        description:
+          - Raw HOCON configuration appended to C(jvb.conf), e.g. C(videobridge.health.require-valid-address = false).
+          - Use full paths like C(videobridge.*) or C(ice4j.*); HOCON merges them with the generated configuration. Empty by default.
       jitsi_meet_nat_local_ip:
         type: str
         description:
