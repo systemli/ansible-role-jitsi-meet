@@ -32,9 +32,11 @@ ice4j {
             aws {
                 enabled = false
             }
+{% if jitsi_meet_config_stun_servers %}
             stun {
                 addresses = [ "{{ jitsi_meet_config_stun_servers[0] }}" ]
             }
+{% endif %}
 {% if jitsi_meet_behind_nat_enabled %}
             static-mappings = [
                 {
