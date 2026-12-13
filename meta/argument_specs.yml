@@ -104,6 +104,16 @@ argument_specs:
         type: str
       jitsi_meet_jicofo_logging_properties:
         type: str
+      jitsi_meet_nginx_user:
+        type: str
+        default: www-data
+        description:
+          - User for the nginx worker processes, an empty string omits the user directive
+      jitsi_meet_nginx_pid_file:
+        type: str
+        default: /run/nginx.pid
+        description:
+          - Path of the nginx PID file, also used by logrotate
       jitsi_meet_nginx_access_log:
         type: str
         description:

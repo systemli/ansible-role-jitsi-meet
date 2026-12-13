@@ -29,6 +29,15 @@ The TLS configuration of nginx follows the [Mozilla Server Side TLS guidelines](
 `jitsi_meet_nginx_ssl_preset` selects `intermediate` (TLS 1.2 and 1.3, default)
 or `modern` (TLS 1.3 only).
 
+To run nginx completely unprivileged (systemd `User=www-data` with
+`RuntimeDirectory=nginx`), omit the `user` directive and move the PID file to
+a writable directory:
+
+```yaml
+jitsi_meet_nginx_user: ""
+jitsi_meet_nginx_pid_file: /run/nginx/nginx.pid
+```
+
 ### Additional configuration
 
 `jitsi_meet_config_extra` is appended as raw JavaScript to `config.js` after
