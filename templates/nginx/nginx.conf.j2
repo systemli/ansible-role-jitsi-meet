@@ -1,7 +1,9 @@
 #jinja2: lstrip_blocks: True
-user www-data;
+{% if jitsi_meet_nginx_user %}
+user {{ jitsi_meet_nginx_user }};
+{% endif %}
 worker_processes auto;
-pid /run/nginx.pid;
+pid {{ jitsi_meet_nginx_pid_file }};
 include /etc/nginx/modules-enabled/*.conf;
 
 events {

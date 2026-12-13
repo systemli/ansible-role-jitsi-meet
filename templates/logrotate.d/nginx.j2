@@ -13,6 +13,6 @@
 		fi \
 	endscript
 	postrotate
-		[ -f /var/run/nginx.pid ] && kill -USR1 `cat /var/run/nginx.pid` >/dev/null 2>&1
+		[ -f {{ jitsi_meet_nginx_pid_file }} ] && kill -USR1 `cat {{ jitsi_meet_nginx_pid_file }}` >/dev/null 2>&1
 	endscript
 }
