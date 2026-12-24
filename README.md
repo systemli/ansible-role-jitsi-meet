@@ -38,6 +38,17 @@ jitsi_meet_nginx_user: ""
 jitsi_meet_nginx_pid_file: /run/nginx/nginx.pid
 ```
 
+Prosody logs to `/var/log/prosody` by default, like the Debian package. To
+log to syslog instead, so that journald collects the messages under
+`prosody.service`, enable:
+
+```yaml
+jitsi_meet_prosody_log_to_syslog: true
+```
+
+The log files are then no longer written. Files from before the change stay
+until you remove them.
+
 ### Additional configuration
 
 `jitsi_meet_config_extra` is appended as raw JavaScript to `config.js` after

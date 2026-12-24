@@ -74,6 +74,9 @@ jitsi_meet_logrotate_retained_days: 7
 jitsi_meet_loglevel: "WARNING"
 jitsi_meet_videobridge_loglevel: "{{ jitsi_meet_loglevel }}"
 jitsi_meet_jicofo_loglevel: "{{ jitsi_meet_loglevel }}"
+# Prosody logs to /var/log/prosody (Debian default). Set to true to log info
+# and higher to syslog instead, so journald collects it as prosody.service.
+jitsi_meet_prosody_log_to_syslog: false
 jitsi_meet_jicofo_logging_properties: |2
 
   handlers= java.util.logging.ConsoleHandler
