@@ -102,6 +102,11 @@ argument_specs:
         type: str
       jitsi_meet_jicofo_loglevel:
         type: str
+      jitsi_meet_prosody_log_to_syslog:
+        type: bool
+        default: false
+        description:
+          - Log Prosody to syslog (journald) at info level and above instead of to log files below /var/log/prosody
       jitsi_meet_jicofo_logging_properties:
         type: str
       jitsi_meet_nginx_user:

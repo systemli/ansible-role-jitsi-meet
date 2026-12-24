@@ -175,6 +175,12 @@ archive_expires_after = "1w" -- Remove archived messages after 1 week
 -- Debian:
 --  Logs info and higher to /var/log
 --  Logs errors to syslog also
+{% if jitsi_meet_prosody_log_to_syslog %}
+-- Ansible: info and higher to syslog (journald), no log files
+log = {
+	{ levels = { min = "info" }; to = "syslog"; };
+}
+{% else %}
 log = {
 	-- Log files (change 'info' to 'debug' for debug logs):
 	info = "/var/log/prosody/prosody.log";
@@ -182,6 +188,7 @@ log = {
 	-- Syslog:
 	{ levels = { "error" }; to = "syslog";  };
 }
+{% endif %}
 
 -- Uncomment to enable statistics
 -- For more info see https://prosody.im/doc/statistics
